@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { http } from "msw";
 import { Suspense } from "react";
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, Outlet, RouterProvider } from "@tanstack/react-router";
+import { queryKeys } from "@/lib/api/queries";
 import type { ProviderSyncStatus } from "@/lib/api/types";
 import type { ProfileData } from "@/lib/core/interfaces";
 import { parseSharingSearch } from "@/lib/routes/sharing-search";
@@ -53,7 +54,7 @@ function givenBackend({ user = {}, readings = KG_READINGS, providerStatus }: Bac
 
 // The dashboard reads the sharing code, range/mode and embed flag from the router, so mount it in
 // a real router with an owner route and a sharing route using the app's search parser
-function renderDashboard(url: string) {
+async function renderDashboard(url: string) {
   const dashboard = () => (
     <Suspense fallback={<p>Loading dashboard</p>}>
       <Dashboard />
@@ -66,7 +67,24 @@ function renderDashboard(url: string) {
     createRoute({ getParentRoute: () => rootRoute, path: "/u/$sharingCode", validateSearch: parseSharingSearch, component: dashboard }),
   ]);
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [url] }) });
-  return { router, ...renderWithProviders(<RouterProvider router={router} />, { syncProgress: true }) };
+  // Start on an already matched route so mounting the dashboard starts its queries.
+  await router.load();
+  const sharedRoute = router.matchRoute({ to: "/u/$sharingCode" });
+  const sharingCode = sharedRoute ? sharedRoute.sharingCode : undefined;
+  const result = renderWithProviders(<RouterProvider router={router} />, { syncProgress: true });
+  const cache = result.queryClient.getQueryCache();
+  const profile = cache.find({ queryKey: queryKeys.profile(sharingCode) })?.promise;
+  const readings = cache.find({ queryKey: queryKeys.dashboardData(sharingCode) })?.promise;
+  if (!profile || !readings) {
+    throw new Error("Dashboard did not start its profile and measurement queries");
+  }
+
+  // Await the requests the component started and flush the Suspense retry in act,
+  // rather than racing the loading state against Testing Library's query timeout.
+  await act(async () => {
+    await Promise.all([profile, readings]);
+  });
+  return { router, ...result };
 }
 
 describe("Dashboard", () => {
@@ -80,7 +98,7 @@ describe("Dashboard", () => {
     it("shows the owner's current trend weight, change, stats and controls from the API data", async () => {
       givenBackend({ user: { useMetric: true, goalWeight: 75, goalStart: "2023-11-01" } });
       const recorder = recordRequests();
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       expect(await screen.findByRole("heading", { level: 2, name: "Weight, Past 4 weeks" })).toBeInTheDocument();
       expect(screen.getByText("Current Weight")).toBeInTheDocument();
@@ -94,12 +112,12 @@ describe("Dashboard", () => {
       expect(screen.queryByText("Heads-up for Fitbit users")).not.toBeInTheDocument();
 
       const calls = await recorder.settled();
-      expect(calls.filter((call) => call.path === "/api/data").every((call) => call.headers.authorization === `Bearer ${TEST_TOKEN}`)).toBe(true);
+      expect(calls.filter((call) => call.path === "/api/data").map((call) => call.headers.authorization)).toEqual([`Bearer ${TEST_TOKEN}`]);
     });
 
     it("converts the kilogram API data to pounds for an imperial profile", async () => {
       givenBackend({ user: { useMetric: false, goalWeight: 165, goalStart: "2023-11-01" } });
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       // 80.6 kg trend = 177.7 lb; 82.0 kg → 80.6 kg is a 3.1 lb drop
       expect(await screen.findByText("177.7 lb")).toBeInTheDocument();
@@ -108,7 +126,7 @@ describe("Dashboard", () => {
 
     it("names the owner and hides the log button on a shared dashboard", async () => {
       givenBackend({ user: { firstName: "Jane" } });
-      renderDashboard("/u/abc123?range=all");
+      await renderDashboard("/u/abc123?range=all");
 
       expect(await screen.findByRole("heading", { level: 2, name: "Weight, All Time for Jane" })).toBeInTheDocument();
       expect(screen.getByText(/They have been tracking their weight/)).toBeInTheDocument();
@@ -118,14 +136,14 @@ describe("Dashboard", () => {
     it("labels the owner's persisted explore range", async () => {
       window.localStorage.setItem("timeRange", JSON.stringify("explore"));
       givenBackend();
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       expect(await screen.findByRole("heading", { level: 2, name: "Weight, Explore" })).toBeInTheDocument();
     });
 
     it("shows body fat as a percentage when the sharing URL selects fat %", async () => {
       givenBackend({ readings: KG_READINGS.map((reading) => ({ ...reading, actualFatPercent: 0.25, trendFatPercent: 0.25 })) });
-      renderDashboard("/u/abc123?mode=fatpercent");
+      await renderDashboard("/u/abc123?mode=fatpercent");
 
       expect(await screen.findByRole("heading", { level: 2, name: "Fat %, Past 4 weeks for Alex" })).toBeInTheDocument();
       expect(screen.getByText("Current Fat %")).toBeInTheDocument();
@@ -134,14 +152,14 @@ describe("Dashboard", () => {
 
     it("shows the Fitbit sunset notice to the owner while Fitbit still syncs", async () => {
       givenBackend({ providerStatus: { fitbit: { success: true } } });
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       expect(await screen.findByText("Heads-up for Fitbit users")).toBeInTheDocument();
     });
 
     it("drops the Fitbit sunset notice once Fitbit syncing is disabled", async () => {
       givenBackend({ providerStatus: { fitbit: { success: false, error: "disabled" } } });
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       await screen.findByText("Current Weight");
       expect(screen.queryByText("Heads-up for Fitbit users")).not.toBeInTheDocument();
@@ -149,7 +167,7 @@ describe("Dashboard", () => {
 
     it("does not show the Fitbit sunset notice to shared viewers", async () => {
       givenBackend({ providerStatus: { fitbit: { success: true } } });
-      renderDashboard("/u/abc123");
+      await renderDashboard("/u/abc123");
 
       await screen.findByText("Current Weight");
       expect(screen.queryByText("Heads-up for Fitbit users")).not.toBeInTheDocument();
@@ -157,7 +175,7 @@ describe("Dashboard", () => {
 
     it("shows an empty state instead of the chart and stats when a body-fat mode has no readings", async () => {
       givenBackend();
-      renderDashboard("/u/abc123?mode=fatmass");
+      await renderDashboard("/u/abc123?mode=fatmass");
 
       expect(await screen.findByRole("heading", { level: 2, name: /^Fat Mass, Past 4 weeks/ })).toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent(/No body fat readings yet/);
@@ -170,7 +188,7 @@ describe("Dashboard", () => {
 
   it("renders the compact embed view with the current value", async () => {
     givenBackend({ user: { firstName: "Jane", useMetric: true } });
-    renderDashboard("/u/abc123?embed=true");
+    await renderDashboard("/u/abc123?embed=true");
 
     expect(await screen.findByText("Weight, Past 4 weeks for Jane")).toBeInTheDocument();
     expect(screen.getByText("80.6 kg")).toBeInTheDocument();
@@ -181,7 +199,7 @@ describe("Dashboard", () => {
   describe("without measurements", () => {
     it("shows the waiting card and the log button to the owner", async () => {
       givenBackend({ readings: [] });
-      renderDashboard("/dashboard");
+      await renderDashboard("/dashboard");
 
       expect(await screen.findByRole("heading", { name: "Waiting for Data" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Log Weight" })).toBeInTheDocument();
@@ -190,7 +208,7 @@ describe("Dashboard", () => {
 
     it("sends a shared viewer home", async () => {
       givenBackend({ readings: [] });
-      const { router } = renderDashboard("/u/abc123");
+      const { router } = await renderDashboard("/u/abc123");
 
       expect(await screen.findByText("Home page")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/");
