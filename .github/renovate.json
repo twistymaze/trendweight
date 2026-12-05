@@ -43,6 +43,13 @@
         "ervwalter"
       ],
       "groupSlug": "release-automation"
+    },
+    {
+      "description": "cross-spawn is pinned in root overrides for GHSA-w3gc-668g-rf8f; eslint requires ^7, so keep the override on 7.x",
+      "matchPackageNames": [
+        "cross-spawn"
+      ],
+      "allowedVersions": "<8.0.0"
     }
   ]
 }
