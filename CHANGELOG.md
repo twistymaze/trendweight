@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.12.10](https://github.com/twistymaze/trendweight/compare/v2.12.9...v2.12.10) (2026-12-04)
+
+
+### Tests
+
+* wait for dashboard queries before assertions ([#678](https://github.com/twistymaze/trendweight/issues/678)) ([b2bc13a](https://github.com/twistymaze/trendweight/commit/b2bc13a56cd92ad4a9c45c50cae994e15ca9f397))
+
+### Dependencies
+
+* Updated dependencies.
+
 ## [2.12.9](https://github.com/twistymaze/trendweight/compare/v2.12.8...v2.12.9) (2026-11-28)
 
 
