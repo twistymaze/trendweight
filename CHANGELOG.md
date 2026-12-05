@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.11](https://github.com/twistymaze/trendweight/compare/v2.12.10...v2.12.11) (2026-12-05)
+
+
+### Fixes
+
+* resolve npm audit findings blocking CI ([#692](https://github.com/twistymaze/trendweight/issues/692)) ([e0644c6](https://github.com/twistymaze/trendweight/commit/e0644c6fda879137feba7866c4f140e75ac5aadc))
+
 ## [2.12.10](https://github.com/twistymaze/trendweight/compare/v2.12.9...v2.12.10) (2026-12-04)
 
 
