@@ -2,10 +2,13 @@ using System.Collections;
 using System.Collections.Concurrent;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Text.Json;
 using Supabase.Interfaces;
 using Supabase.Postgrest;
 using Supabase.Postgrest.Attributes;
 using Supabase.Postgrest.Exceptions;
+using Supabase.Postgrest.Explain;
+using Supabase.Postgrest.GetGeoJson;
 using Supabase.Postgrest.Interfaces;
 using Supabase.Postgrest.Models;
 using Supabase.Postgrest.Responses;
@@ -324,9 +327,17 @@ public sealed class FakeSupabaseService : ISupabaseService
 
         public Task<ModeledResponse<T>> Delete(T model, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Delete));
 
+        public IPostgrestTable<T> DryRun() => throw Unsupported(nameof(DryRun));
+
+        public Task<JsonElement> ExplainAsync(ExplainOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(ExplainAsync));
+
         public IPostgrestTable<T> Filter<TCriterion>(Expression<Func<T, object>> predicate, Operator op, TCriterion? criterion) => throw Unsupported("Filter(expression, ...)");
 
         public Task<ModeledResponse<T>> Get(CancellationToken cancellationToken = default, CountType countType = CountType.Estimated) => throw Unsupported(nameof(Get));
+
+        public Task<string> GetCsvAsync(CancellationToken cancellationToken = default) => throw Unsupported(nameof(GetCsvAsync));
+
+        public Task<GeoJsonFeatureCollection<T>> GetGeoJsonAsync(CancellationToken cancellationToken = default) => throw Unsupported(nameof(GetGeoJsonAsync));
 
         public Task<ModeledResponse<T>> Insert(ICollection<T> models, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Insert));
 
