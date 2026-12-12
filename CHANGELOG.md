@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.12](https://github.com/twistymaze/trendweight/compare/v2.12.11...v2.12.12) (2026-12-11)
+
+### Dependencies
+
+* Updated dependencies.
+
 ## [2.12.11](https://github.com/twistymaze/trendweight/compare/v2.12.10...v2.12.11) (2026-12-05)
 
 
