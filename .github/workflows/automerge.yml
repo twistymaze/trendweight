@@ -9,7 +9,7 @@ jobs:
   call:
     # Release Please upgrades need review even when the shared preset labels them.
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'manual-review') }}
-    uses: twistymaze/renovate-config/.github/workflows/automerge.yml@a4d2f35c19657aba5fcdcbf31a9b4ce4e37f9a48 # main
+    uses: twistymaze/renovate-config/.github/workflows/automerge.yml@6e885c3436ae74f5cbc3bac57c52173cc5fd7793 # main
     with:
       app-client-id: ${{ vars.AUTOMERGE_APP_CLIENT_ID }}
     secrets:

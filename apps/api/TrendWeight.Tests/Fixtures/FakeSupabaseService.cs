@@ -6,12 +6,15 @@ using System.Text.Json;
 using Supabase.Interfaces;
 using Supabase.Postgrest;
 using Supabase.Postgrest.Attributes;
+using Supabase.Postgrest.Common;
 using Supabase.Postgrest.Exceptions;
 using Supabase.Postgrest.Explain;
 using Supabase.Postgrest.GetGeoJson;
 using Supabase.Postgrest.Interfaces;
 using Supabase.Postgrest.Models;
 using Supabase.Postgrest.Responses;
+using Supabase.Postgrest.RetryTransientFailures;
+using Supabase.Postgrest.WriteRowValues;
 using Supabase.Realtime;
 using Supabase.Realtime.Interfaces;
 using Supabase.Realtime.PostgresChanges;
@@ -309,6 +312,8 @@ public sealed class FakeSupabaseService : ISupabaseService
 
         public string BaseUrl => throw Unsupported(nameof(BaseUrl));
 
+        public string Schema => throw Unsupported(nameof(Schema));
+
         public string TableName => throw Unsupported(nameof(TableName));
 
         public string GenerateUrl() => throw Unsupported(nameof(GenerateUrl));
@@ -329,11 +334,17 @@ public sealed class FakeSupabaseService : ISupabaseService
 
         public IPostgrestTable<T> DryRun() => throw Unsupported(nameof(DryRun));
 
+        public IPostgrestTable<T> Embed(RelatedRows relatedRows) => throw Unsupported(nameof(Embed));
+
         public Task<JsonElement> ExplainAsync(ExplainOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(ExplainAsync));
 
         public IPostgrestTable<T> Filter<TCriterion>(Expression<Func<T, object>> predicate, Operator op, TCriterion? criterion) => throw Unsupported("Filter(expression, ...)");
 
+        public IPostgrestTable<T> Filter(string columnName, string op, string criterion) => throw Unsupported("Filter(string, string, string)");
+
         public Task<ModeledResponse<T>> Get(CancellationToken cancellationToken = default, CountType countType = CountType.Estimated) => throw Unsupported(nameof(Get));
+
+        public Task<IReadOnlyList<TResult>> GetAsync<TResult>(Expression<Func<T, TResult>> selection, CancellationToken cancellationToken = default) => throw Unsupported(nameof(GetAsync));
 
         public Task<string> GetCsvAsync(CancellationToken cancellationToken = default) => throw Unsupported(nameof(GetCsvAsync));
 
@@ -342,6 +353,10 @@ public sealed class FakeSupabaseService : ISupabaseService
         public Task<ModeledResponse<T>> Insert(ICollection<T> models, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Insert));
 
         public Task<ModeledResponse<T>> Insert(T model, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Insert));
+
+        public Task<ModeledResponse<T>> InsertAsync(IPostgrestInsert<T> values, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(InsertAsync));
+
+        public Task<ModeledResponse<T>> InsertManyAsync(IReadOnlyCollection<IPostgrestInsert<T>> values, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(InsertManyAsync));
 
         public IPostgrestTable<T> Match(Dictionary<string, string> query) => throw Unsupported(nameof(Match));
 
@@ -383,6 +398,8 @@ public sealed class FakeSupabaseService : ISupabaseService
 
         public IPostgrestTable<T> Range(int from, int to) => throw Unsupported(nameof(Range));
 
+        public IPostgrestTable<T> Retry(AutoRetry autoRetry) => throw Unsupported(nameof(Retry));
+
         public IPostgrestTable<T> Select(string columnQuery) => throw Unsupported(nameof(Select));
 
         public IPostgrestTable<T> Select(Expression<Func<T, object[]>> predicate) => throw Unsupported(nameof(Select));
@@ -399,9 +416,15 @@ public sealed class FakeSupabaseService : ISupabaseService
 
         public Task<ModeledResponse<T>> Update(T model, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Update));
 
+        public Task<ModeledResponse<T>> UpdateAsync(IPostgrestUpdate<T> changes, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(UpdateAsync));
+
         public Task<ModeledResponse<T>> Upsert(ICollection<T> model, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Upsert));
 
         public Task<ModeledResponse<T>> Upsert(T model, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(Upsert));
+
+        public Task<ModeledResponse<T>> UpsertAsync(IPostgrestInsert<T> values, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(UpsertAsync));
+
+        public Task<ModeledResponse<T>> UpsertManyAsync(IReadOnlyCollection<IPostgrestInsert<T>> values, QueryOptions? options = null, CancellationToken cancellationToken = default) => throw Unsupported(nameof(UpsertManyAsync));
 
         public Task<RealtimeChannel> On(PostgresChangesOptions.ListenType listenType, IRealtimeChannel.PostgresChangesHandler handler) => throw Unsupported(nameof(On));
     }
