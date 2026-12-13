@@ -173,6 +173,14 @@ public class FakeSupabaseServiceTests
     }
 
     [Fact]
+    public async Task QueryAsync_Throws_ForARawFilter()
+    {
+        var act = () => _sut.QueryAsync<DbProfile>(q => q.Filter("uid", "eq", Me.ToString()));
+
+        await act.Should().ThrowAsync<NotSupportedException>().WithMessage("*Filter*");
+    }
+
+    [Fact]
     public async Task GetByIdAsync_ReturnsTheRow_WhenExactlyOneMatches()
     {
         var mine = new DbProfile { Uid = Me, Email = "me@example.com" };
