@@ -21,7 +21,7 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Scalar.AspNetCore" Version="3.4.3" />
-    <PackageReference Include="Supabase" Version="8.15.0" />
+    <PackageReference Include="Supabase" Version="8.16.0" />
     <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
     <PackageReference Include="TimeZoneConverter" Version="8.0.1" />
   </ItemGroup>

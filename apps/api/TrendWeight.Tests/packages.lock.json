@@ -386,68 +386,68 @@
       },
       "Supabase": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "7Xf3UYoecnUVpWSuYuUMA3MdIrkC+sE/Is8NEdQJJH4BVOxG9/PpvR27RXEFmwJ+gzEErozdndvWLLlazbKNSQ==",
+        "resolved": "8.16.0",
+        "contentHash": "QYUmS3PmCngubIl05rekBXgm18xCo184pgO3eY0j84BNu/f8VwP0cJUd6+pCdTtHsNPJvVsmqarftR/E8hAGGA==",
         "dependencies": {
-          "Supabase.Core": "8.15.0",
-          "Supabase.Functions": "8.15.0",
-          "Supabase.Gotrue": "8.15.0",
-          "Supabase.Postgrest": "8.15.0",
-          "Supabase.Realtime": "8.15.0",
-          "Supabase.Storage": "8.15.0"
+          "Supabase.Core": "8.16.0",
+          "Supabase.Functions": "8.16.0",
+          "Supabase.Gotrue": "8.16.0",
+          "Supabase.Postgrest": "8.16.0",
+          "Supabase.Realtime": "8.16.0",
+          "Supabase.Storage": "8.16.0"
         }
       },
       "Supabase.Core": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "EzifSHp8xfRWNGEEOufmTITROpcuST0S9PGqniI4+hUWjY6F0LyfOhURtOumABspxp86LIPJkuAgjcC0avuNJA==",
+        "resolved": "8.16.0",
+        "contentHash": "pINYwaZ2NTM7S8G/eFvsZ1Wg3Z+Bmntr3nIDyw8ITe2+MRT9d5dXOYOpK9ldGqhCxGGtxKcpaCQh2mCKGSVXXg==",
         "dependencies": {
           "Microsoft.Bcl.TimeProvider": "8.0.1"
         }
       },
       "Supabase.Functions": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "PHekJYjMDn8K+wXryg5APbGmP11byF13BkJQpD2pelre5ZAQNCLA6LtJN2GknLRQUt6tZo2YEhQxYaZkGb60tg==",
+        "resolved": "8.16.0",
+        "contentHash": "Fjbjkdxa+4OtoZV8oUD/tHtyRD1x33UW0LpNBbHj484+hzwOYm3bq9UT0QtFRy70M2lLSN+ir7cTyzrD2Q1ZUQ==",
         "dependencies": {
-          "Supabase.Core": "8.15.0"
+          "Supabase.Core": "8.16.0"
         }
       },
       "Supabase.Gotrue": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "Gu3rmYFDN5z8m8bcMYwUZKOPUBxN/dRhV+nHvVR1bGLW7DysjU7P8sQs5QgWZ6qYMl9wrN1iLHrv++FLbkAtpw==",
+        "resolved": "8.16.0",
+        "contentHash": "FJUkEazmOegt1s97NdWFqe9XuX3NmABAB/HNAhQ6rWiqeKB/Tk/iSfHNb8CVjojb7vEog67kffMu7rNadpU9Zg==",
         "dependencies": {
-          "Supabase.Core": "8.15.0",
+          "Supabase.Core": "8.16.0",
           "System.IdentityModel.Tokens.Jwt": "7.7.3"
         }
       },
       "Supabase.Postgrest": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "KkReSInFkJYlz+91RmDBRbZaM6XaSXREtS6wZ2gUoIxuB8ulU97zr5p+XA/c6070Ys4DSWUTo6MaPd6ga2ACIQ==",
+        "resolved": "8.16.0",
+        "contentHash": "nhygcop28dvDBn8VDDRgubMhKmM4AgWsWCeXfx/oISQLr5IxA+LURC36Cpe0l1R0CLd4kRkpQmLQtVMVKbrXBQ==",
         "dependencies": {
-          "Supabase.Core": "8.15.0"
+          "Supabase.Core": "8.16.0"
         }
       },
       "Supabase.Realtime": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "4GXcacam9/1d5d3LgFKulQZ7o8sZnI48KWhiDeBCJPmqK9r3yxSSyttPYJA7JXSKl/Dkl69vbdX1+EllHvimiw==",
+        "resolved": "8.16.0",
+        "contentHash": "mvd4ocyIl5cfdCEDcFDfaqQ8TTdAzFyxLND1BciKz+TerTLg1k/eOSxGIFSc0LYP+aS7BNfJgpkdUHZZk+HwCw==",
         "dependencies": {
-          "Supabase.Core": "8.15.0",
-          "Supabase.Postgrest": "8.15.0",
+          "Supabase.Core": "8.16.0",
+          "Supabase.Postgrest": "8.16.0",
           "Websocket.Client": "5.5.1"
         }
       },
       "Supabase.Storage": {
         "type": "Transitive",
-        "resolved": "8.15.0",
-        "contentHash": "vG0fUH6rYmX70XNskyYSqe1waOD7dmHQkWTShrRho2mvxZasd2xmPpAJIdktWvS3HhU59LN/QOlArD4a9hixbA==",
+        "resolved": "8.16.0",
+        "contentHash": "QBhE2un9ngHLnZAt/MX0C8ekTHP8KtjKOlKLsuQyyuA89RL+unMwT+knx71o4S4S/H9s2QMRy29FvIfTVkUhBA==",
         "dependencies": {
           "BirdMessenger": "4.0.0",
           "MimeMapping": "4.0.0",
-          "Supabase.Core": "8.15.0"
+          "Supabase.Core": "8.16.0"
         }
       },
       "System.Diagnostics.EventLog": {
@@ -575,7 +575,7 @@
           "Microsoft.AspNetCore.OpenApi": "[11.0.0, )",
           "Microsoft.Bcl.Cryptography": "[10.0.16, )",
           "Scalar.AspNetCore": "[3.4.3, )",
-          "Supabase": "[8.15.0, )",
+          "Supabase": "[8.16.0, )",
           "System.IdentityModel.Tokens.Jwt": "[8.25.0, )",
           "TimeZoneConverter": "[8.0.1, )",
           "Yarp.ReverseProxy": "[2.3.0, )"
