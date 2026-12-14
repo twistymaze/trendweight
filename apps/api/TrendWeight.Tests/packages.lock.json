@@ -103,8 +103,8 @@
       },
       "Microsoft.Bcl.Cryptography": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
+        "resolved": "11.0.1",
+        "contentHash": "FC0dFwWQH1P+oaCaHLT0pBYqzkHxEK0O7Ad1faVKx480/BFVw1t3a7q5pmWPVH/DqOsV8F+G+/BViy4oisbTAg=="
       },
       "Microsoft.Bcl.TimeProvider": {
         "type": "Transitive",
@@ -584,7 +584,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "[11.0.1, )",
-          "Microsoft.Bcl.Cryptography": "[10.0.16, )",
+          "Microsoft.Bcl.Cryptography": "[11.0.1, )",
           "Scalar.AspNetCore": "[3.4.4, )",
           "Supabase": "[8.17.0, )",
           "System.IdentityModel.Tokens.Jwt": "[8.25.0, )",
