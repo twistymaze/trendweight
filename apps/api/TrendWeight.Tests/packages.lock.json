@@ -111,6 +111,11 @@
         "resolved": "8.0.1",
         "contentHash": "C7kWHJnMRY7EvJev2S8+yJHZ1y7A4ZlLbA4NE+O23BDIAN5mHeqND1m+SKv1ChRS5YlCDW7yAMUe7lttRsJaAA=="
       },
+      "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
+        "type": "Transitive",
+        "resolved": "5.6.0",
+        "contentHash": "Kcobt3pnOdO0A+6CKiMHZdTEluJpsfxiV20axtZdmfBQnDmiWTKPJADlgAfdTuKNAnVarrkJa0UEGwuOo91muw=="
+      },
       "Microsoft.DiaSymReader": {
         "type": "Transitive",
         "resolved": "2.2.10",
@@ -386,68 +391,74 @@
       },
       "Supabase": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "QYUmS3PmCngubIl05rekBXgm18xCo184pgO3eY0j84BNu/f8VwP0cJUd6+pCdTtHsNPJvVsmqarftR/E8hAGGA==",
+        "resolved": "8.17.0",
+        "contentHash": "J+1jUaoUAEiGrdv5y1HDGZQPaG9HmJf49tFhezZkZAUSmbkEmfrwWsG5ymHKRn7ANyAls3dA21MSCnVpJj1UgQ==",
         "dependencies": {
-          "Supabase.Core": "8.16.0",
-          "Supabase.Functions": "8.16.0",
-          "Supabase.Gotrue": "8.16.0",
-          "Supabase.Postgrest": "8.16.0",
-          "Supabase.Realtime": "8.16.0",
-          "Supabase.Storage": "8.16.0"
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
+          "Supabase.Core": "8.17.0",
+          "Supabase.Functions": "8.17.0",
+          "Supabase.Gotrue": "8.17.0",
+          "Supabase.Postgrest": "8.17.0",
+          "Supabase.Realtime": "8.17.0",
+          "Supabase.Storage": "8.17.0"
         }
       },
       "Supabase.Core": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "pINYwaZ2NTM7S8G/eFvsZ1Wg3Z+Bmntr3nIDyw8ITe2+MRT9d5dXOYOpK9ldGqhCxGGtxKcpaCQh2mCKGSVXXg==",
+        "resolved": "8.17.0",
+        "contentHash": "P2g324CU+UqM+5qEoLRGJVpUrjX8e87Z5GdiDEmiZ8wiK4XJSaMLcM45Jh/tOjik3330IteY5lu+b8kWwuVAnw==",
         "dependencies": {
-          "Microsoft.Bcl.TimeProvider": "8.0.1"
+          "Microsoft.Bcl.TimeProvider": "8.0.1",
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0"
         }
       },
       "Supabase.Functions": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "Fjbjkdxa+4OtoZV8oUD/tHtyRD1x33UW0LpNBbHj484+hzwOYm3bq9UT0QtFRy70M2lLSN+ir7cTyzrD2Q1ZUQ==",
+        "resolved": "8.17.0",
+        "contentHash": "9JDreov3uyooA5yaNYKQ/ZKeyl6kFwoGIMLVJMQcQ8n+3rP1Kguz+XYtpfxJ3QrC4jglXvGO/DA9A58KGqqdrQ==",
         "dependencies": {
-          "Supabase.Core": "8.16.0"
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
+          "Supabase.Core": "8.17.0"
         }
       },
       "Supabase.Gotrue": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "FJUkEazmOegt1s97NdWFqe9XuX3NmABAB/HNAhQ6rWiqeKB/Tk/iSfHNb8CVjojb7vEog67kffMu7rNadpU9Zg==",
+        "resolved": "8.17.0",
+        "contentHash": "5gMN2xjdMP4+3xjyZmkgI5uN66/MkzKcbn/FEhhvdHUp0BOTk3UouHUB9Hde6ujxmfUsBkhCktW9N/pt90QvLw==",
         "dependencies": {
-          "Supabase.Core": "8.16.0",
-          "System.IdentityModel.Tokens.Jwt": "7.7.3"
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
+          "Supabase.Core": "8.17.0"
         }
       },
       "Supabase.Postgrest": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "nhygcop28dvDBn8VDDRgubMhKmM4AgWsWCeXfx/oISQLr5IxA+LURC36Cpe0l1R0CLd4kRkpQmLQtVMVKbrXBQ==",
+        "resolved": "8.17.0",
+        "contentHash": "ijODB/94g7Zgocofb1AeiAvLBg/dyFBFDWcAyGXPjPSGUt6OmRebgZRqWK2nxySfIJ04bwwAP31ebGxtBWZaIw==",
         "dependencies": {
-          "Supabase.Core": "8.16.0"
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
+          "Supabase.Core": "8.17.0"
         }
       },
       "Supabase.Realtime": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "mvd4ocyIl5cfdCEDcFDfaqQ8TTdAzFyxLND1BciKz+TerTLg1k/eOSxGIFSc0LYP+aS7BNfJgpkdUHZZk+HwCw==",
+        "resolved": "8.17.0",
+        "contentHash": "ZvAeZmBBXGS8t5fNMRsbj3cccYqsioJkHtCbXEHnY6+FAB6q80e8CPSGl8L6UQ6vGB4RMoef+EhhI51BId22xA==",
         "dependencies": {
-          "Supabase.Core": "8.16.0",
-          "Supabase.Postgrest": "8.16.0",
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
+          "Supabase.Core": "8.17.0",
+          "Supabase.Postgrest": "8.17.0",
           "Websocket.Client": "5.5.1"
         }
       },
       "Supabase.Storage": {
         "type": "Transitive",
-        "resolved": "8.16.0",
-        "contentHash": "QBhE2un9ngHLnZAt/MX0C8ekTHP8KtjKOlKLsuQyyuA89RL+unMwT+knx71o4S4S/H9s2QMRy29FvIfTVkUhBA==",
+        "resolved": "8.17.0",
+        "contentHash": "rzx0gCdPkUcEIjJQ2DfMhkLr15MhjzSbFZdwDWhhBn9s/ZfPiMQMYP4qTUKBAGrU09CKst4+LImyNF5p/Sglaw==",
         "dependencies": {
           "BirdMessenger": "4.0.0",
+          "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
           "MimeMapping": "4.0.0",
-          "Supabase.Core": "8.16.0"
+          "Supabase.Core": "8.17.0"
         }
       },
       "System.Diagnostics.EventLog": {
@@ -575,7 +586,7 @@
           "Microsoft.AspNetCore.OpenApi": "[11.0.1, )",
           "Microsoft.Bcl.Cryptography": "[10.0.16, )",
           "Scalar.AspNetCore": "[3.4.4, )",
-          "Supabase": "[8.16.0, )",
+          "Supabase": "[8.17.0, )",
           "System.IdentityModel.Tokens.Jwt": "[8.25.0, )",
           "TimeZoneConverter": "[8.0.1, )",
           "Yarp.ReverseProxy": "[2.3.0, )"
