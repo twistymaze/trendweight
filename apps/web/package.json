@@ -19,7 +19,7 @@
     "clean": "rm -rf dist coverage .turbo *.tsbuildinfo src/routeTree.gen.ts"
   },
   "dependencies": {
-    "@clerk/react": "6.20.1",
+    "@clerk/react": "6.21.0",
     "@clerk/themes": "2.4.57",
     "@fontsource-variable/inter": "5.3.1",
     "@fontsource/zilla-slab": "5.3.1",
@@ -64,8 +64,8 @@
     "@tanstack/router-plugin": "1.170.1",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.14",
-    "@types/node": "26.6.11",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
@@ -79,7 +79,7 @@
     "eslint-plugin-react-refresh": "0.5.8",
     "eslint-plugin-testing-library": "7.16.3",
     "globals": "17.15.0",
-    "jsdom": "31.0.1",
+    "jsdom": "31.1.0",
     "msw": "3.0.10",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
