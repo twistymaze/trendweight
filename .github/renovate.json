@@ -1,54 +1,35 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>twistymaze/renovate-config:auto-merge"
-  ],
+  "extends": ["github>twistymaze/renovate-config:auto-merge"],
   "semanticCommitType": "deps",
   "semanticCommitScope": "",
   "packageRules": [
     {
       "description": "config:recommended's :semanticPrefixFixDepsChoreOthers sets fix:/chore: via packageRules, which override the top-level semanticCommitType; this later rule wins and restores deps: for release-please",
-      "matchPackageNames": [
-        "*"
-      ],
+      "matchPackageNames": ["*"],
       "semanticCommitType": "deps"
     },
     {
-      "matchDepNames": [
-        "typescript"
-      ],
+      "matchDepNames": ["typescript"],
       "allowedVersions": "<7.0.0"
     },
     {
       "description": "Require publication timestamps for npm and NuGet cooldown checks",
-      "matchDatasources": [
-        "npm",
-        "nuget"
-      ],
+      "matchDatasources": ["npm", "nuget"],
       "minimumReleaseAgeBehaviour": "timestamp-required"
     },
     {
       "description": "Review release automation library updates monthly with its compatibility tests",
-      "matchPackageNames": [
-        "release-please"
-      ],
-      "schedule": [
-        "before 4am on the first day of the month"
-      ],
+      "matchPackageNames": ["release-please"],
+      "schedule": ["before 4am on the first day of the month"],
       "groupName": "release automation",
-      "addLabels": [
-        "manual-review"
-      ],
-      "assignees": [
-        "ervwalter"
-      ],
+      "automerge": false,
+      "assignees": ["ervwalter"],
       "groupSlug": "release-automation"
     },
     {
       "description": "cross-spawn is pinned in root overrides for GHSA-w3gc-668g-rf8f; eslint requires ^7, so keep the override on 7.x",
-      "matchPackageNames": [
-        "cross-spawn"
-      ],
+      "matchPackageNames": ["cross-spawn"],
       "allowedVersions": "<8.0.0"
     }
   ]
