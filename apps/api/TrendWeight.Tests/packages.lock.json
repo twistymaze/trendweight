@@ -386,8 +386,8 @@
       },
       "Scalar.AspNetCore": {
         "type": "Transitive",
-        "resolved": "3.5.2",
-        "contentHash": "EPK5a4I4qgITd/G1SOYFIXywVzad7ghnniWKzGwfDNWKHLD8uURYnFW2drl+3Fbi182OTSGAHtaMhQPqpdu27g=="
+        "resolved": "3.6.0",
+        "contentHash": "pgxaNOG0zXCKE7JpyiIAHUkfn/azr1X8WR3dDYMacfEmQvBLoj/+TZAtp2ShiyMMXzGtpuPaRqKVvpl7wc+t5A=="
       },
       "Supabase": {
         "type": "Transitive",
@@ -585,7 +585,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "[11.0.1, )",
           "Microsoft.Bcl.Cryptography": "[11.0.1, )",
-          "Scalar.AspNetCore": "[3.5.2, )",
+          "Scalar.AspNetCore": "[3.6.0, )",
           "Supabase": "[8.18.0, )",
           "System.IdentityModel.Tokens.Jwt": "[8.25.0, )",
           "TimeZoneConverter": "[8.0.1, )",
