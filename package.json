@@ -42,12 +42,13 @@
     "postcss-selector-parser": "7.2.1",
     "seroval": "1.9.4",
     "seroval-plugins": "1.9.1",
-    "minimatch": "11.0.15",
+    "minimatch": "11.0.17",
     "cross-spawn": "7.1.2",
     "release-please": {
       "node-html-parser": {
         "css-select": {
-          "css-what": "8.1.0"
+          "css-what": "8.1.0",
+          "domutils": "4.1.2"
         }
       }
     }
