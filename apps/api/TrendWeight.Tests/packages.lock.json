@@ -391,22 +391,22 @@
       },
       "Supabase": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "pcBENNux9pNib0MUM+qoyz7VoLDoPvyz0IbiVLRh7MifO/i4MDehjtRi1Bl+UmelnILKLDQfrGSvi9Lb1flqog==",
+        "resolved": "8.19.0",
+        "contentHash": "mWdJSzlPGNYLV9jw8F88U/+Udtajmrwbyave9ve9qVt1h0jNJw9UIH6K6ZN/umq1G16uHY0Th4fIfwK2IeXFPQ==",
         "dependencies": {
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
-          "Supabase.Core": "8.18.0",
-          "Supabase.Functions": "8.18.0",
-          "Supabase.Gotrue": "8.18.0",
-          "Supabase.Postgrest": "8.18.0",
-          "Supabase.Realtime": "8.18.0",
-          "Supabase.Storage": "8.18.0"
+          "Supabase.Core": "8.19.0",
+          "Supabase.Functions": "8.19.0",
+          "Supabase.Gotrue": "8.19.0",
+          "Supabase.Postgrest": "8.19.0",
+          "Supabase.Realtime": "8.19.0",
+          "Supabase.Storage": "8.19.0"
         }
       },
       "Supabase.Core": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "cTTmHzhs6wDNVmAKVLM6mV/fqiukD+oayK9Fyw58FMT5e4h35byDUG/CJZ5myJN2Pb4coWU2IaCI7Z9KYy8Wag==",
+        "resolved": "8.19.0",
+        "contentHash": "DZx1m9diM4UzweeufmCWPt7JbY58fRjTf1mFfArJC6/bl3Ol6orGD7Z5KisVrvFPXvUp65ra6KyFAKVxnzFFhA==",
         "dependencies": {
           "Microsoft.Bcl.TimeProvider": "8.0.1",
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0"
@@ -414,51 +414,51 @@
       },
       "Supabase.Functions": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "AaQfgPLlqxv5dFwZmyunCRO3RENdSxP0Psqo7oBTJ+0gyGQm1ToV0dMTvi7BAYt3kwakrybSSNCCNzQGhRlO8A==",
+        "resolved": "8.19.0",
+        "contentHash": "GKQ4vaC8zU2tePJGz/0rDJmO+XA2gPVsxg/Cj4lA6yO3LL/onZOCBaLK0TbvjHK8Uh3XLc91HmlcXrequEWuAA==",
         "dependencies": {
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
-          "Supabase.Core": "8.18.0"
+          "Supabase.Core": "8.19.0"
         }
       },
       "Supabase.Gotrue": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "dMUymbU+egwrHQRNS0+FiyIXB1107iW9EqkXPvyEtdugJlLeAj/lGZ3d4JJ3DVVmSRtlXIvnWzOjCpHX1ITcqQ==",
+        "resolved": "8.19.0",
+        "contentHash": "3CHu7PwyAbyxnIL3uzP9r0GCBtGtqn463T0pnJlcjLdWzlCP4BxXwEdLZsHcBHJ3dP9fy67JdrEgGaXcysD9vg==",
         "dependencies": {
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
-          "Supabase.Core": "8.18.0"
+          "Supabase.Core": "8.19.0"
         }
       },
       "Supabase.Postgrest": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "d+l3lUfVuHJxiS7HPw4WwtfuwYHDQ4YAy/z1hKN658Uc3uN4RT2/r88cU/AkSy7ka0anXg8mZhrnq/MF5zrHng==",
+        "resolved": "8.19.0",
+        "contentHash": "CpigZJgKErVrNaVUQ1nVRL6xiDhO96FFEMLwlQN7A2/zz3R6uOXt+1DVPgyHf55bmiQEDPwdNAD5/y2BoEV8aA==",
         "dependencies": {
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
-          "Supabase.Core": "8.18.0"
+          "Supabase.Core": "8.19.0"
         }
       },
       "Supabase.Realtime": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "ec5OmfdfLWYxvka6aEZGnyeLH63x1Br0cS4JrKe5RERetQrUSBOx4Nd95RCeUDW6TmFfd0Ea12I1nDEnYf3apQ==",
+        "resolved": "8.19.0",
+        "contentHash": "3avNw4yyex0XpHXPBNmrcz5bkFAsoTt+Fa/OJD4g/B3hncFr35ZUm1dHWRC+RWpFYL/EZRLNoiGn47QXonC0NQ==",
         "dependencies": {
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
-          "Supabase.Core": "8.18.0",
-          "Supabase.Postgrest": "8.18.0",
+          "Supabase.Core": "8.19.0",
+          "Supabase.Postgrest": "8.19.0",
           "Websocket.Client": "5.5.1"
         }
       },
       "Supabase.Storage": {
         "type": "Transitive",
-        "resolved": "8.18.0",
-        "contentHash": "+jQAZR2j4edZIBEiNoW0O59eR1BYw32kKm99M51sLPvAI8irc+kNsoX6ztVMozeh9R0NcqgQOgc0m3rNuY9ojw==",
+        "resolved": "8.19.0",
+        "contentHash": "3oRGwuQAGAJXuUU1lYXHWgfYm/LHXGEWaVDQappaViUFwe6V+GWBn7FtxnxkQf/LJmfg7FWxbEZDBSMKSVPw4g==",
         "dependencies": {
           "BirdMessenger": "4.0.0",
           "Microsoft.CodeAnalysis.BannedApiAnalyzers": "5.6.0",
           "MimeMapping": "4.0.0",
-          "Supabase.Core": "8.18.0"
+          "Supabase.Core": "8.19.0"
         }
       },
       "System.Diagnostics.EventLog": {
@@ -586,7 +586,7 @@
           "Microsoft.AspNetCore.OpenApi": "[11.0.1, )",
           "Microsoft.Bcl.Cryptography": "[11.0.1, )",
           "Scalar.AspNetCore": "[3.6.0, )",
-          "Supabase": "[8.18.0, )",
+          "Supabase": "[8.19.0, )",
           "System.IdentityModel.Tokens.Jwt": "[8.25.0, )",
           "TimeZoneConverter": "[8.0.1, )",
           "Yarp.ReverseProxy": "[2.3.0, )"
