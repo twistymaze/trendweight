@@ -42,7 +42,7 @@
     "postcss-selector-parser": "7.2.1",
     "seroval": "1.9.7",
     "seroval-plugins": "1.9.2",
-    "minimatch": "11.0.22",
+    "minimatch": "11.0.25",
     "cross-spawn": "7.1.2",
     "release-please": {
       "node-html-parser": {
