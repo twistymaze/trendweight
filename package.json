@@ -38,11 +38,11 @@
     "npm": ">=12.0.2"
   },
   "overrides": {
-    "katex": "0.19.1",
+    "katex": "0.19.2",
     "postcss-selector-parser": "7.2.1",
-    "seroval": "1.9.7",
+    "seroval": "1.9.9",
     "seroval-plugins": "1.9.2",
-    "minimatch": "11.0.22",
+    "minimatch": "11.0.25",
     "cross-spawn": "7.1.2",
     "release-please": {
       "node-html-parser": {
