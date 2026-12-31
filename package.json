@@ -40,8 +40,8 @@
   "overrides": {
     "katex": "0.19.2",
     "postcss-selector-parser": "7.2.1",
-    "seroval": "1.9.9",
-    "seroval-plugins": "1.9.2",
+    "seroval": "1.9.10",
+    "seroval-plugins": "1.9.3",
     "minimatch": "11.0.27",
     "cross-spawn": "7.1.2",
     "release-please": {
